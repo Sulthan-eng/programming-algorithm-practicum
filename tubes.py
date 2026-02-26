@@ -2,7 +2,6 @@
 id_counter = 1  # auto increment ID
 
 
-# ====================== CREATE ======================
 def create(data):
     global id_counter
     print("========== TAMBAH PESANAN BARU ==========\n")
@@ -32,15 +31,15 @@ def create(data):
     else:
         status = "Belum Bayar"
     
-    # tambah ke list
+    
     data.append([id_counter, nama, meja, menu, harga, status])
     print(f"\nPesanan berhasil ditambahkan dengan ID = {id_counter}")
     id_counter += 1
     input("\nTekan ENTER untuk kembali ke menu...")
     return data
 
-# ====================== BUBBLE SORT ======================
-def bubble_sort(data, kolom=4):     # default urutkan berdasar total harga (index 4)
+
+def bubble_sort(data, kolom=4):     #urutkan berdasar total harga 
     n = len(data)
     for i in range(n-1):
         for j in range(n-i-1):
@@ -48,7 +47,7 @@ def bubble_sort(data, kolom=4):     # default urutkan berdasar total harga (inde
                 data[j], data[j+1] = data[j+1], data[j]
     return data
 
-# ====================== LINEAR SEARCH ======================
+
 def cari_nama(data, kata):
     hasil = []
     for p in data:
@@ -56,7 +55,7 @@ def cari_nama(data, kata):
             hasil.append(p)
     return hasil
 
-# ====================== READ ======================
+
 def read(data):
     if not data:
         print("Belum ada pesanan tersimpan.\n")
@@ -98,14 +97,14 @@ def read(data):
         elif pil == 3:
             break
 
-# ====================== UPDATE ======================
+
 def update(data):
     if not data:
         print("Belum ada data untuk diedit.\n")
         input("Tekan ENTER...")
         return data
     
-    read(data)  # tampilkan dulu biar tahu ID yang mau diedit
+    read(data)  # tampilin dulu biar tau ID yg mau diedit
     try:
         id_edit = int(input("\nMasukkan ID pesanan yang ingin diedit: "))
     except:
@@ -136,7 +135,7 @@ def update(data):
                 st = input("Status baru (Lunas/Belum): ").strip().lower()
                 data[i][5] = st.title() if st else data[i][5]
             
-            # ganti yang tidak kosong
+            # ganti yang ga kosong
             if nama: data[i][1] = nama
             if meja: data[i][2] = meja
             if menu: data[i][3] = menu
@@ -145,11 +144,11 @@ def update(data):
             input("Tekan ENTER...")
             return data
     
-    print("ID tidak ditemukan!")
+    print("ID tidak ditemukan")
     input("Tekan ENTER...")
     return data
 
-# ====================== DELETE ======================
+
 def delete(data):
     if not data:
         print("Belum ada data untuk dihapus.\n")
@@ -160,7 +159,7 @@ def delete(data):
     try:
         id_hapus = int(input("\nMasukkan ID pesanan yang ingin dihapus: "))
     except:
-        print("ID harus angka!")
+        print("ID angka woy")
         input("Tekan ENTER...")
         return data
     
@@ -177,7 +176,7 @@ def delete(data):
     input("Tekan ENTER...")
     return data
 
-# ====================== MENU UTAMA ======================
+
 def menuUtama():
     print("="*45)
     print("===  KASIR WARUNG MAKAN BU RT  ===")
@@ -200,7 +199,7 @@ def menuUtama():
         except ValueError:
             print("Input harus angka!")
 
-# ====================== PROGRAM UTAMA ======================
+
 data = []
 pilihan = 0
 
@@ -217,4 +216,4 @@ while pilihan != 5:
         data = delete(data)
 
 print("Terima kasih telah menggunakan Kasir Warung Makan Bu RT!")
-print("Sampai jumpa lagi~")
+print("Bye")

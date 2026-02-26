@@ -1,16 +1,17 @@
-# angka = 1
-# print(angka)
-# angka = angka +1
-# # print(angka)
-# # angka = angka + 1
-# # print(angka)
-# #makan waktu lama kan kalau misal kalian mau lakuin ini sampai 100
+angka = 1
+print(angka)
+angka = angka +1
+"""
+print(angka)
+angka = angka + 1
+print(angka)
+#makan waktu lama kan kalau misal kalian mau lakuin ini sampai 100
+"""
 
+#for kondisi: aksi
 
-# #for kondisi: aksi
-
-# #telan dulu ya, for i di dalam range 5
-# # for i in range(5):
+#telan dulu ya, for i di dalam range 5
+# for i in range(5):
 
 # list_angka = [1, 2, 3, 4]
 # for angka in list_angka:
